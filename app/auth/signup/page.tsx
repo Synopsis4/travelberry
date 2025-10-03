@@ -9,6 +9,9 @@ import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { DatePicker } from "@/components/ui/DatePicker";
 
+// Force dynamic rendering - don't prerender at build time
+export const dynamic = "force-dynamic";
+
 const REGIONS = [
   { value: "north-america", label: "North America" },
   { value: "south-america", label: "South America" },
@@ -297,8 +300,3 @@ export default function SignUpPage() {
     </div>
   );
 }
-
-
-
-
-

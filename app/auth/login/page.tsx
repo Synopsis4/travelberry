@@ -7,6 +7,9 @@ import { createClient } from "@/utils/supabase/client";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 
+// Force dynamic rendering - don't prerender at build time
+export const dynamic = "force-dynamic";
+
 export default function LoginPage() {
   const router = useRouter();
   const supabase = createClient();
@@ -158,8 +161,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-
-
-
-
