@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(
+    --font-inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Roboto",
+    "Oxygen",
+    "Ubuntu",
+    "Cantarell",
+    sans-serif
+  );
+}
+
+/* Ensure consistent fonts everywhere */
+* {
+  font-family: inherit;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Chart segment glow effect on hover */
+.recharts-pie-sector {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.recharts-pie-sector:hover {
+  filter: drop-shadow(0 0 24px currentColor) drop-shadow(0 0 12px currentColor)
+    brightness(1.2);
+  transform: scale(1.05);
+  transform-origin: center;
+}
+
+/* Modern Recharts Tooltip Styling */
+.recharts-tooltip-wrapper {
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.15))
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
+  z-index: 1000;
+}
+
+.recharts-default-tooltip {
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%) !important;
+  border: 1px solid rgba(229, 231, 235, 0.8) !important;
+  border-radius: 16px !important;
+  padding: 14px 18px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  backdrop-filter: blur(10px);
+  animation: tooltipFadeIn 0.2s ease-out;
+}
+
+.recharts-tooltip-label {
+  color: #111827 !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  margin-bottom: 6px !important;
+  letter-spacing: -0.01em;
+}
+
+.recharts-tooltip-item {
+  color: #4b5563 !important;
+  font-size: 13px !important;
+  padding: 4px 0 !important;
+  font-weight: 500 !important;
+}
+
+.recharts-tooltip-item-value {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  margin-left: 8px !important;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
